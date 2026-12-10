@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 const MENU = [
@@ -11,18 +12,32 @@ const MENU = [
  * Header. O hover que deixa o fundo branco é CSS puro (.header:hover).
  *
  * Props:
- *  - solid: header branco fixo, sem flutuar sobre o conteúdo (páginas sem hero).
+ *  - solid:    header branco fixo, sem flutuar sobre o conteúdo (páginas sem hero).
+ *  - solidoAoRolar: deixa o header branco mas continua flutuando (home, quando o hero sai da tela).
  *
  * Classes já estilizadas no CSS:
  *  - "header--solid" → fundo branco (ex.: na home, depois que o hero sai da tela)
  *  - "is-open"       → abre o menu no celular
  *  - <span className="bag__count">N</span> dentro do link da sacola mostra o contador
  */
-export default function Header({ solid = false }) {
+export default function Header({ solid = false, solidoAoRolar = false }) {
+  // Menu do celular aberto ou fechado.
+  const [menuAberto, setMenuAberto] = useState(false);
+
+  let classeHeader = "header";
+  if (solid || solidoAoRolar) classeHeader += " header--solid";
+  if (menuAberto) classeHeader += " is-open";
+
   return (
     <div className={`header-wrapper${solid ? " header-wrapper--static" : ""}`}>
-      <header className={`header${solid ? " header--solid" : ""}`}>
-        <button className="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <header className={classeHeader}>
+        <button
+          className="burger"
+          aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={menuAberto}
+          aria-controls="nav"
+          onClick={() => setMenuAberto(!menuAberto)}
+        >
           <svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="17" x2="21" y2="17" /></svg>
         </button>
 
@@ -32,6 +47,7 @@ export default function Header({ solid = false }) {
               key={item.label}
               href={item.href}
               className={`menu-item${item.sale ? " menu-item--sale" : ""}`}
+              onClick={() => setMenuAberto(false)}
             >
               {item.label}
             </a>

@@ -6,15 +6,22 @@ import Categories from "../components/Categories";
 import Banner from "../components/Banner";
 import Newsletter from "../components/Newsletter";
 import Footer from "../components/Footer";
+import Toast from "../components/Toast";
 import { PRODUTOS, CATEGORIAS } from "../data/produtos";
+import { useOutOfView } from "../hooks/useOutOfView";
+import { useToast } from "../hooks/useToast";
 
 /** Página inicial: landing + vitrine de produtos. */
 export default function HomePage() {
+  // true quando o hero (id="hero") já saiu da tela
+  const heroFora = useOutOfView("hero");
+  const { toast } = useToast();
+
   return (
     <>
       <div className="announce">Frete grátis acima de R$ 299 · Parcele em até 10x sem juros</div>
 
-      <Header />
+      <Header solidoAoRolar={heroFora} />
 
       <main>
         <Hero />
@@ -38,6 +45,8 @@ export default function HomePage() {
       </main>
 
       <Footer />
+
+      <Toast message={toast.mensagem} visible={toast.visivel} />
     </>
   );
 }
