@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+/** Formulário de e-mail para o cupom: valida o e-mail e mostra a resposta na tela. */
 export default function Newsletter() {
   const [email, setEmail] = useState("");
   const [mensagem, setMensagem] = useState("");

@@ -32,7 +32,11 @@ export class PagamentoBoleto extends Pagamento {
   }
 }
 
-/** Escolhe a classe certa a partir do value do <select> ("pix", "cartao" ou "boleto"). */
+/**
+ * Escolhe a classe certa a partir do value do <select>.
+ * @param {string} forma - "pix", "cartao" ou "boleto"
+ * @returns {Pagamento} objeto com o método processar(total)
+ */
 export function criarPagamento(forma) {
   if (forma === "cartao") return new PagamentoCartao();
   if (forma === "boleto") return new PagamentoBoleto();

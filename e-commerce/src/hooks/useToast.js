@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
  * Uso: const { toast, mostrarToast } = useToast();
  *      mostrarToast("Produto adicionado");
  *      <Toast message={toast.mensagem} visible={toast.visivel} />
+ * @returns {{toast: {mensagem: string, visivel: boolean}, mostrarToast: Function}}
  */
 export function useToast() {
   const [toast, setToast] = useState({ mensagem: "", visivel: false });

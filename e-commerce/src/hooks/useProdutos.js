@@ -3,8 +3,9 @@ import * as db from "../services/db";
 
 /**
  * Hook usado pela vitrine e pelo admin.
- * Retorna { produtos, carregando, erro, salvarProduto, removerProduto }.
  * Os produtos vêm do banco (IndexedDB), então o que o admin cadastra aparece na loja.
+ * @returns {{produtos: Array, carregando: boolean, erro: string|null,
+ *            salvarProduto: Function, removerProduto: Function}}
  */
 export function useProdutos() {
   const [produtos, setProdutos] = useState([]);
@@ -24,6 +25,7 @@ export function useProdutos() {
     setProdutos(await db.listarProdutos());
   }
 
+  /** Remove do banco e recarrega a lista. */
   async function removerProduto(id) {
     await db.removerProduto(id);
     setProdutos(await db.listarProdutos());

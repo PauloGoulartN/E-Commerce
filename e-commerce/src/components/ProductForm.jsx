@@ -21,6 +21,7 @@ export default function ProductForm({ produtos, produtoEmEdicao, aoSalvar, aoCan
   const [mensagem, setMensagem] = useState({ texto: "", tipo: "" });
   const editando = produtoEmEdicao !== null;
 
+  /** Lê o formulário, converte os campos para o formato do produto, valida e salva. */
   async function enviar(evento) {
     evento.preventDefault();
     const form = evento.target;

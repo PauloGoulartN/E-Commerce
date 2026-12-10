@@ -83,13 +83,19 @@ async function gerarHash(texto) {
 
 /* ===================== Produtos ===================== */
 
-/** Lista todos os produtos, na ordem em que foram cadastrados. */
+/**
+ * Lista todos os produtos, na ordem em que foram cadastrados.
+ * @returns {Promise<Array>} produtos ordenados pelo campo criadoEm
+ */
 export async function listarProdutos() {
   const lista = await esperar((await tabela("produtos")).getAll());
   return lista.sort((a, b) => a.criadoEm - b.criadoEm);
 }
 
-/** Cadastra ou atualiza (put grava por cima se o id já existir). */
+/**
+ * Cadastra ou atualiza (put grava por cima se o id já existir).
+ * @param {Object} produto - produto completo, com id
+ */
 export async function salvarProduto(produto) {
   const registro = { ...produto };
   if (registro.criadoEm === undefined) registro.criadoEm = Date.now();
@@ -97,6 +103,10 @@ export async function salvarProduto(produto) {
   await esperar((await tabela("produtos", "readwrite")).put(registro));
 }
 
+/**
+ * Apaga um produto. Os pedidos antigos continuam com o produtoId e o preço da época.
+ * @param {string} id - id do produto
+ */
 export async function removerProduto(id) {
   await esperar((await tabela("produtos", "readwrite")).delete(id));
 }
@@ -106,7 +116,10 @@ export async function removerProduto(id) {
 /**
  * Login. Se o e-mail existe, confere a senha.
  * Se não existe, cadastra como cliente (o primeiro login já cria a conta).
- * Devolve o usuário sem a senha.
+ * @param {string} email - e-mail já em minúsculas
+ * @param {string} senha - senha digitada (vira hash antes de comparar)
+ * @returns {Promise<Object>} { id, nome, email, perfil } — sem a senha
+ * @throws {Error} "Senha incorreta." quando o e-mail existe e a senha não bate
  */
 export async function entrar(email, senha) {
   const senhaHash = await gerarHash(senha);
@@ -128,9 +141,9 @@ export async function entrar(email, senha) {
 
 /**
  * Grava o pedido e os itens juntos (na mesma transação: ou grava tudo, ou nada).
- * pedido: { usuarioId, formaPagamento, frete, total }
- * itens:  itens da sacola ({ produto, tamanho, quantidade })
- * Devolve o id do pedido.
+ * @param {Object} pedido - { usuarioId, formaPagamento, frete, total }
+ * @param {Array} itens - itens da sacola ({ produto, tamanho, quantidade })
+ * @returns {Promise<number>} id (número) do pedido criado
  */
 export async function criarPedido(pedido, itens) {
   const db = await abrirBanco();

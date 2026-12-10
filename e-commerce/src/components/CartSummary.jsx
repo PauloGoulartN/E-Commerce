@@ -26,6 +26,7 @@ export default function CartSummary({ subtotal = 0, frete = 0, total = 0 }) {
     }
   }
 
+  /** Confere a sacola, processa o pagamento, grava o pedido no banco e volta para a loja. */
   async function finalizarCompra() {
     if (itens.length === 0) {
       setErro("Sua sacola está vazia.");

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
  * Diz se o elemento com o id informado saiu da tela.
  * Usado na home para deixar o header branco quando o hero some,
  * senão o texto branco do header fica invisível sobre as seções brancas.
+ * @param {string} id - id do elemento observado (ex.: "hero")
+ * @returns {boolean} true quando o elemento não está mais visível
  */
 export function useOutOfView(id) {
   const [fora, setFora] = useState(false);

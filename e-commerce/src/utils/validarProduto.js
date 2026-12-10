@@ -3,7 +3,10 @@
  *
  * Recebe o produto já convertido (preco e de como número, tamanhos como lista)
  * e a lista de produtos cadastrados, para checar nome duplicado.
- * Devolve a mensagem de erro, ou "" se estiver tudo certo.
+ *
+ * @param {Object} produto - produto montado a partir do formulário
+ * @param {Array} produtos - produtos já cadastrados
+ * @returns {string} mensagem de erro, ou "" se estiver tudo certo
  */
 export function validarProduto(produto, produtos) {
   if (!produto.nome || produto.nome.trim() === "") {
