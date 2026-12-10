@@ -4,10 +4,14 @@ import * as db from "../services/db";
 
 const CHAVE_STORAGE = "forja-usuario";
 
-/** Lê o usuário salvo, para continuar logado ao recarregar a página. */
+/**
+ * Lê o usuário salvo, para continuar logado ao recarregar a página.
+ * Login antigo sem id (de antes do banco) é descartado: sem id, o pedido ficaria sem dono.
+ */
 function carregarUsuario() {
   try {
-    return JSON.parse(localStorage.getItem(CHAVE_STORAGE));
+    const salvo = JSON.parse(localStorage.getItem(CHAVE_STORAGE));
+    return salvo && salvo.id ? salvo : null;
   } catch {
     return null;
   }
