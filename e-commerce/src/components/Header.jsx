@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCarrinho } from "../context/carrinhoContext";
 import { contarItens } from "../utils/carrinho";
+import { useAuth } from "../context/authContext";
 
 const MENU = [
   { label: "Liquidação", href: "/#produtos", sale: true, filtro: "todos" },
@@ -29,6 +30,8 @@ export default function Header({ solid = false, solidoAoRolar = false, aoMudarFi
 
   const { itens } = useCarrinho();
   const total = contarItens(itens);
+
+  const { usuario } = useAuth();
 
   function clicarNoMenu(item) {
     setMenuAberto(false);
@@ -74,7 +77,13 @@ export default function Header({ solid = false, solidoAoRolar = false, aoMudarFi
           <a href="#" className="icon-btn icon-btn--hide-sm" aria-label="Favoritos">
             <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z" /></svg>
           </a>
-          <Link to="/login" className="icon-btn icon-btn--hide-sm" aria-label="Minha conta">
+          {/* Logado: o nome aparece ao passar o mouse e é lido pelo leitor de tela. */}
+          <Link
+            to="/login"
+            className="icon-btn icon-btn--hide-sm"
+            aria-label={usuario ? `Minha conta (${usuario.nome})` : "Entrar"}
+            title={usuario ? `Olá, ${usuario.nome}` : "Entrar"}
+          >
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
           </Link>
           <Link
