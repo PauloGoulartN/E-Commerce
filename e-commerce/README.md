@@ -78,7 +78,8 @@ e-commerce/
 
 ## Prints
 
-<!-- Salve os prints em docs/img/ com estes nomes e eles aparecem aqui. -->
+![Página inicial](docs/img/home.png)
+
 | Loja | Sacola | Painel admin |
 |---|---|---|
 | ![Loja](docs/img/loja.png) | ![Sacola](docs/img/sacola.png) | ![Admin](docs/img/admin.png) |
