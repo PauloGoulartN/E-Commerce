@@ -1,4 +1,5 @@
-export default function Hero() {
+/** Props: aoMudarFiltro — os botões levam à vitrine já filtrada. */
+export default function Hero({ aoMudarFiltro }) {
   return (
     <section className="hero" id="hero">
       <img className="hero__img" src="/img/hero.jpg" alt="Atleta segurando a barra no rack de agachamento" />
@@ -10,8 +11,8 @@ export default function Hero() {
           Até 50% OFF por tempo limitado.
         </p>
         <div className="hero__ctas">
-          <a href="#produtos" className="btn btn--light">Comprar feminino</a>
-          <a href="#produtos" className="btn btn--outline">Comprar masculino</a>
+          <a href="#produtos" className="btn btn--light" onClick={() => aoMudarFiltro("feminino")}>Comprar feminino</a>
+          <a href="#produtos" className="btn btn--outline" onClick={() => aoMudarFiltro("masculino")}>Comprar masculino</a>
         </div>
       </div>
     </section>

@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useCarrinho } from "../context/carrinhoContext";
+import { contarItens } from "../utils/carrinho";
 
 const MENU = [
-  { label: "Liquidação", href: "/#produtos", sale: true },
-  { label: "Feminino", href: "/#produtos" },
-  { label: "Masculino", href: "/#produtos" },
+  { label: "Liquidação", href: "/#produtos", sale: true, filtro: "todos" },
+  { label: "Feminino", href: "/#produtos", filtro: "feminino" },
+  { label: "Masculino", href: "/#produtos", filtro: "masculino" },
   { label: "Acessórios", href: "/#categorias" },
 ];
 
@@ -14,15 +16,24 @@ const MENU = [
  * Props:
  *  - solid:    header branco fixo, sem flutuar sobre o conteúdo (páginas sem hero).
  *  - solidoAoRolar: deixa o header branco mas continua flutuando (home, quando o hero sai da tela).
+ *  - aoMudarFiltro: (só na home) os links Feminino/Masculino também filtram a vitrine.
  *
  * Classes já estilizadas no CSS:
  *  - "header--solid" → fundo branco (ex.: na home, depois que o hero sai da tela)
  *  - "is-open"       → abre o menu no celular
  *  - <span className="bag__count">N</span> dentro do link da sacola mostra o contador
  */
-export default function Header({ solid = false, solidoAoRolar = false }) {
+export default function Header({ solid = false, solidoAoRolar = false, aoMudarFiltro }) {
   // Menu do celular aberto ou fechado.
   const [menuAberto, setMenuAberto] = useState(false);
+
+  const { itens } = useCarrinho();
+  const total = contarItens(itens);
+
+  function clicarNoMenu(item) {
+    setMenuAberto(false);
+    if (aoMudarFiltro && item.filtro) aoMudarFiltro(item.filtro);
+  }
 
   let classeHeader = "header";
   if (solid || solidoAoRolar) classeHeader += " header--solid";
@@ -47,7 +58,7 @@ export default function Header({ solid = false, solidoAoRolar = false }) {
               key={item.label}
               href={item.href}
               className={`menu-item${item.sale ? " menu-item--sale" : ""}`}
-              onClick={() => setMenuAberto(false)}
+              onClick={() => clicarNoMenu(item)}
             >
               {item.label}
             </a>
@@ -66,8 +77,14 @@ export default function Header({ solid = false, solidoAoRolar = false }) {
           <Link to="/login" className="icon-btn icon-btn--hide-sm" aria-label="Minha conta">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
           </Link>
-          <Link to="/carrinho" className="icon-btn" aria-label="Sacola">
+          <Link
+            to="/carrinho"
+            className="icon-btn"
+            aria-label={total > 0 ? `Sacola, ${total} ${total === 1 ? "item" : "itens"}` : "Sacola"}
+          >
             <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 14H7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+            {/* key={total} recria o span a cada mudança, repetindo a animação "bump" do CSS */}
+            {total > 0 && <span key={total} className="bag__count">{total}</span>}
           </Link>
         </div>
       </header>
