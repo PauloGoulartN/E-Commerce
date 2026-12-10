@@ -1,4 +1,8 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { formatBRL } from "../utils/format";
+import { useCarrinho } from "../context/carrinhoContext";
+import { criarPagamento } from "../utils/pagamentos";
 
 /**
  * Resumo da sacola: valores, forma de pagamento e ações.
@@ -7,6 +11,33 @@ import { formatBRL } from "../utils/format";
  *  - subtotal, frete, total: números em reais
  */
 export default function CartSummary({ subtotal = 0, frete = 0, total = 0 }) {
+  const { itens, esvaziar } = useCarrinho();
+  const navigate = useNavigate();
+
+  const [formaPagamento, setFormaPagamento] = useState("pix");
+  const [erro, setErro] = useState("");
+
+  function esvaziarSacola() {
+    if (window.confirm("Tem certeza que quer tirar todos os produtos da sacola?")) {
+      esvaziar();
+    }
+  }
+
+  function finalizarCompra() {
+    if (itens.length === 0) {
+      setErro("Sua sacola está vazia.");
+      return;
+    }
+
+    // Cada forma de pagamento responde do seu jeito ao mesmo método processar().
+    const pagamento = criarPagamento(formaPagamento);
+    const mensagem = pagamento.processar(total);
+
+    window.alert(`${mensagem}\nObrigado por comprar na FORJA!`);
+    esvaziar();
+    navigate("/");
+  }
+
   return (
     <aside className="cart-summary" aria-labelledby="resumo-titulo">
       <h2 className="cart-summary__title" id="resumo-titulo">Resumo</h2>
@@ -19,17 +50,28 @@ export default function CartSummary({ subtotal = 0, frete = 0, total = 0 }) {
 
       <div className="field">
         <label htmlFor="pagamento">Forma de pagamento</label>
-        <select id="pagamento" name="pagamento" defaultValue="pix">
+        <select
+          id="pagamento"
+          name="pagamento"
+          value={formaPagamento}
+          onChange={(e) => setFormaPagamento(e.target.value)}
+        >
           <option value="pix">PIX (aprovação imediata)</option>
           <option value="cartao">Cartão de crédito (até 10x)</option>
           <option value="boleto">Boleto bancário</option>
         </select>
       </div>
 
-      <button type="button" className="btn btn--accent btn--block">Finalizar compra</button>
+      <p className="form-msg form-msg--erro" role="alert">{erro}</p>
+
+      <button type="button" className="btn btn--accent btn--block" onClick={finalizarCompra}>
+        Finalizar compra
+      </button>
 
       <div className="cart-summary__actions">
-        <button type="button" className="link-btn link-btn--danger">Esvaziar sacola</button>
+        <button type="button" className="link-btn link-btn--danger" onClick={esvaziarSacola}>
+          Esvaziar sacola
+        </button>
         <a href="/#produtos" className="link-btn">Continuar comprando</a>
       </div>
     </aside>
