@@ -16,9 +16,14 @@ function carregarProdutos() {
   });
 }
 
+function salvarNoStorage(lista) {
+  localStorage.setItem(CHAVE_STORAGE, JSON.stringify(lista));
+}
+
 /**
  * Hook usado pela vitrine e pelo admin.
- * Retorna { produtos, carregando, erro }.
+ * Retorna { produtos, carregando, erro, salvarProduto, removerProduto }.
+ * Vitrine e admin leem o mesmo localStorage, então o que o admin cadastra aparece na loja.
  */
 export function useProdutos() {
   const [produtos, setProdutos] = useState([]);
@@ -32,5 +37,23 @@ export function useProdutos() {
       .finally(() => setCarregando(false));
   }, []);
 
-  return { produtos, carregando, erro };
+  /** Cadastra (id novo) ou atualiza (id que já existe). */
+  async function salvarProduto(produto) {
+    const existe = produtos.some((p) => p.id === produto.id);
+
+    const novaLista = existe
+      ? produtos.map((p) => (p.id === produto.id ? produto : p))
+      : [produto, ...produtos]; // o novo aparece primeiro
+
+    setProdutos(novaLista);
+    salvarNoStorage(novaLista);
+  }
+
+  async function removerProduto(id) {
+    const novaLista = produtos.filter((p) => p.id !== id);
+    setProdutos(novaLista);
+    salvarNoStorage(novaLista);
+  }
+
+  return { produtos, carregando, erro, salvarProduto, removerProduto };
 }

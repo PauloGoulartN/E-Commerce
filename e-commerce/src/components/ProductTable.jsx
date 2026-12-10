@@ -1,23 +1,41 @@
+import { useState } from "react";
 import { formatBRL } from "../utils/format";
 
 /**
  * Tabela do estoque (painel admin), com Editar e Remover por linha.
  *
  * Props:
- *  - produtos: lista de produtos (mesmo formato de data/produtos.js)
+ *  - produtos:   lista de produtos (mesmo formato de data/produtos.js)
+ *  - carregando: true enquanto o useProdutos busca a lista
+ *  - aoEditar:   recebe o produto clicado em "Editar"
+ *  - aoRemover:  recebe o produto clicado em "Remover"
  */
-export default function ProductTable({ produtos }) {
+export default function ProductTable({ produtos, carregando, aoEditar, aoRemover }) {
+  const [busca, setBusca] = useState("");
+
+  const textoBusca = busca.trim().toLowerCase();
+  const visiveis = produtos.filter((p) => p.nome.toLowerCase().includes(textoBusca));
+
+  let contador = `${visiveis.length} ${visiveis.length === 1 ? "produto cadastrado" : "produtos cadastrados"}`;
+  if (carregando) contador = "Carregando...";
+
   return (
     <section className="panel" aria-labelledby="estoque-titulo">
       <div className="panel__head">
         <div>
           <h2 className="panel__title" id="estoque-titulo">Estoque</h2>
-          <p className="panel__count">{produtos.length} produtos cadastrados</p>
+          <p className="panel__count">{contador}</p>
         </div>
         <div className="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="16" y1="16" x2="21" y2="21" /></svg>
           <label className="sr-only" htmlFor="busca-estoque">Buscar no estoque</label>
-          <input id="busca-estoque" type="search" placeholder="Buscar no estoque" />
+          <input
+            id="busca-estoque"
+            type="search"
+            placeholder="Buscar no estoque"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+          />
         </div>
       </div>
 
@@ -34,7 +52,7 @@ export default function ProductTable({ produtos }) {
             </tr>
           </thead>
           <tbody>
-            {produtos.map((p) => (
+            {visiveis.map((p) => (
               <tr key={p.id}>
                 <td><img className="table__thumb" src={p.img1} alt="" /></td>
                 <td>
@@ -51,8 +69,8 @@ export default function ProductTable({ produtos }) {
                 </td>
                 <td>
                   <div className="table__actions">
-                    <button type="button" className="link-btn">Editar</button>
-                    <button type="button" className="link-btn link-btn--danger">Remover</button>
+                    <button type="button" className="link-btn" onClick={() => aoEditar(p)}>Editar</button>
+                    <button type="button" className="link-btn link-btn--danger" onClick={() => aoRemover(p)}>Remover</button>
                   </div>
                 </td>
               </tr>

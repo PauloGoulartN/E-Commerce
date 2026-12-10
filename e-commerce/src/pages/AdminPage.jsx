@@ -1,10 +1,36 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import ProductForm from "../components/ProductForm";
 import ProductTable from "../components/ProductTable";
-import { PRODUTOS } from "../data/produtos";
+import Toast from "../components/Toast";
+import { useProdutos } from "../hooks/useProdutos";
+import { useToast } from "../hooks/useToast";
 
 /** Painel administrativo: cadastro e estoque de produtos. */
 export default function AdminPage() {
+  const { produtos, carregando, salvarProduto, removerProduto } = useProdutos();
+  const { toast, mostrarToast } = useToast();
+
+  // Produto que está no formulário para edição (null = cadastrando um novo).
+  const [produtoEmEdicao, setProdutoEmEdicao] = useState(null);
+
+  function editar(produto) {
+    setProdutoEmEdicao(produto);
+    window.scrollTo({ top: 0, behavior: "smooth" }); // leva até o formulário
+  }
+
+  async function remover(produto) {
+    if (!window.confirm(`Remover "${produto.nome}" do estoque?`)) return;
+
+    await removerProduto(produto.id);
+    mostrarToast(`${produto.nome} removido`);
+
+    // Se estava editando o produto removido, sai da edição.
+    if (produtoEmEdicao && produtoEmEdicao.id === produto.id) {
+      setProdutoEmEdicao(null);
+    }
+  }
+
   return (
     <>
       <header className="admin-bar">
@@ -26,10 +52,22 @@ export default function AdminPage() {
         </div>
 
         <div className="admin">
-          <ProductForm />
-          <ProductTable produtos={PRODUTOS} />
+          <ProductForm
+            produtos={produtos}
+            produtoEmEdicao={produtoEmEdicao}
+            aoSalvar={salvarProduto}
+            aoCancelar={() => setProdutoEmEdicao(null)}
+          />
+          <ProductTable
+            produtos={produtos}
+            carregando={carregando}
+            aoEditar={editar}
+            aoRemover={remover}
+          />
         </div>
       </main>
+
+      <Toast message={toast.mensagem} visible={toast.visivel} />
     </>
   );
 }
