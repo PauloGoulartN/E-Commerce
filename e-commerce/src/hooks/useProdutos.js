@@ -1,29 +1,10 @@
 import { useEffect, useState } from "react";
-import { PRODUTOS } from "../data/produtos";
-
-const CHAVE_STORAGE = "forja-produtos";
-
-/**
- * Busca a lista de produtos.
- * Por enquanto lê do localStorage (ou usa os produtos fixos de data/produtos.js).
- * Devolve uma Promise de propósito: na fase 7 o banco (IndexedDB) também é assíncrono,
- * então só o interior desta função vai mudar.
- */
-function carregarProdutos() {
-  return new Promise((resolve) => {
-    const salvos = JSON.parse(localStorage.getItem(CHAVE_STORAGE));
-    resolve(Array.isArray(salvos) ? salvos : PRODUTOS);
-  });
-}
-
-function salvarNoStorage(lista) {
-  localStorage.setItem(CHAVE_STORAGE, JSON.stringify(lista));
-}
+import * as db from "../services/db";
 
 /**
  * Hook usado pela vitrine e pelo admin.
  * Retorna { produtos, carregando, erro, salvarProduto, removerProduto }.
- * Vitrine e admin leem o mesmo localStorage, então o que o admin cadastra aparece na loja.
+ * Os produtos vêm do banco (IndexedDB), então o que o admin cadastra aparece na loja.
  */
 export function useProdutos() {
   const [produtos, setProdutos] = useState([]);
@@ -31,28 +12,21 @@ export function useProdutos() {
   const [erro, setErro] = useState(null);
 
   useEffect(() => {
-    carregarProdutos()
+    db.listarProdutos()
       .then((lista) => setProdutos(lista))
       .catch(() => setErro("Não foi possível carregar os produtos."))
       .finally(() => setCarregando(false));
   }, []);
 
-  /** Cadastra (id novo) ou atualiza (id que já existe). */
+  /** Cadastra (id novo) ou atualiza (id que já existe) e recarrega a lista. */
   async function salvarProduto(produto) {
-    const existe = produtos.some((p) => p.id === produto.id);
-
-    const novaLista = existe
-      ? produtos.map((p) => (p.id === produto.id ? produto : p))
-      : [produto, ...produtos]; // o novo aparece primeiro
-
-    setProdutos(novaLista);
-    salvarNoStorage(novaLista);
+    await db.salvarProduto(produto);
+    setProdutos(await db.listarProdutos());
   }
 
   async function removerProduto(id) {
-    const novaLista = produtos.filter((p) => p.id !== id);
-    setProdutos(novaLista);
-    salvarNoStorage(novaLista);
+    await db.removerProduto(id);
+    setProdutos(await db.listarProdutos());
   }
 
   return { produtos, carregando, erro, salvarProduto, removerProduto };

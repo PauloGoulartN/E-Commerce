@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import { AuthContext } from "./authContext";
+import * as db from "../services/db";
 
 const CHAVE_STORAGE = "forja-usuario";
-
-// Credenciais do admin fixas por enquanto. Na fase 7 elas vão para o banco (IndexedDB).
-const ADMIN = { nome: "Admin", email: "admin@forja.com", senha: "admin123" };
 
 /** Lê o usuário salvo, para continuar logado ao recarregar a página. */
 function carregarUsuario() {
@@ -18,6 +16,7 @@ function carregarUsuario() {
 /**
  * Guarda quem está logado num estado global.
  * É global porque o header, o login e a rota do admin precisam da mesma informação.
+ * As contas ficam no banco (IndexedDB); o localStorage só lembra quem está logado.
  */
 export default function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(carregarUsuario);
@@ -27,23 +26,11 @@ export default function AuthProvider({ children }) {
   }, [usuario]);
 
   /**
-   * Faz o login e devolve o usuário logado.
-   * O e-mail do admin só entra com a senha certa; qualquer outro e-mail entra como cliente.
-   * É async porque na fase 7 vai consultar o banco.
+   * Faz o login no banco e devolve o usuário logado.
+   * Senha errada → lança um erro com a mensagem para mostrar na tela.
    */
   async function entrar(email, senha) {
-    let logado;
-
-    if (email === ADMIN.email) {
-      if (senha !== ADMIN.senha) {
-        throw new Error("Senha incorreta.");
-      }
-      logado = { nome: ADMIN.nome, email, perfil: "admin" };
-    } else {
-      // Cliente: usa a parte antes do @ como nome.
-      logado = { nome: email.split("@")[0], email, perfil: "cliente" };
-    }
-
+    const logado = await db.entrar(email, senha);
     setUsuario(logado);
     return logado;
   }

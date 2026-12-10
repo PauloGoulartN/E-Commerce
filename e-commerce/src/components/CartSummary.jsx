@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { formatBRL } from "../utils/format";
 import { useCarrinho } from "../context/carrinhoContext";
 import { criarPagamento } from "../utils/pagamentos";
+import { useAuth } from "../context/authContext";
+import { criarPedido } from "../services/db";
 
 /**
  * Resumo da sacola: valores, forma de pagamento e ações.
@@ -12,6 +14,7 @@ import { criarPagamento } from "../utils/pagamentos";
  */
 export default function CartSummary({ subtotal = 0, frete = 0, total = 0 }) {
   const { itens, esvaziar } = useCarrinho();
+  const { usuario } = useAuth();
   const navigate = useNavigate();
 
   const [formaPagamento, setFormaPagamento] = useState("pix");
@@ -23,7 +26,7 @@ export default function CartSummary({ subtotal = 0, frete = 0, total = 0 }) {
     }
   }
 
-  function finalizarCompra() {
+  async function finalizarCompra() {
     if (itens.length === 0) {
       setErro("Sua sacola está vazia.");
       return;
@@ -33,7 +36,19 @@ export default function CartSummary({ subtotal = 0, frete = 0, total = 0 }) {
     const pagamento = criarPagamento(formaPagamento);
     const mensagem = pagamento.processar(total);
 
-    window.alert(`${mensagem}\nObrigado por comprar na FORJA!`);
+    // Grava o pedido e os itens no banco. Sem login, o pedido fica sem usuário.
+    let numeroPedido;
+    try {
+      numeroPedido = await criarPedido(
+        { usuarioId: usuario ? usuario.id : null, formaPagamento, frete, total },
+        itens,
+      );
+    } catch {
+      setErro("Não foi possível registrar o pedido. Tente de novo.");
+      return;
+    }
+
+    window.alert(`Pedido nº ${numeroPedido} registrado.\n${mensagem}\nObrigado por comprar na FORJA!`);
     esvaziar();
     navigate("/");
   }
