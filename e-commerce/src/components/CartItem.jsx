@@ -1,5 +1,6 @@
 import { formatBRL } from "../utils/format";
 import { useCarrinho } from "../context/carrinhoContext";
+import { rotuloTamanho } from "../utils/tamanhos";
 
 /**
  * Uma linha da sacola.
@@ -19,7 +20,7 @@ export default function CartItem({ produto, tamanho, quantidade }) {
 
       <div>
         <h3 className="cart-item__name">{nome}</h3>
-        <p className="cart-item__meta">{meta} · Tam. {tamanho}</p>
+        <p className="cart-item__meta">{meta} · Tam. {rotuloTamanho(tamanho, produto.tamanhos)}</p>
         <p className="cart-item__meta">{formatBRL(preco)} cada</p>
         {/* Subtotal da linha: preço × quantidade */}
         <p className="cart-item__price">{formatBRL(preco * quantidade)}</p>

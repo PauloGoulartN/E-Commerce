@@ -1,46 +1,44 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { formatBRL } from "../utils/format";
 import { useCarrinho } from "../context/carrinhoContext";
+import { rotuloTamanho } from "../utils/tamanhos";
 
-/**
- * Card da vitrine.
- * Hover na foto (CSS puro): 2ª imagem aparece, etiqueta some e, depois de 0,5s,
- * o painel de tamanhos sobe.
- * Estados já estilizados no CSS:
- *  - aria-pressed="true" no .card__wish → coração preenchido
- *  - classe "size--added" no .size      → botão preto (ex.: mostrar "✓")
- *
- * Props:
- *  - produto
- *  - mostrarToast: função do useToast, para avisar que o produto entrou na sacola
- */
 export default function ProductCard({ produto, mostrarToast }) {
   const { nome, nota, meta, preco, de, tag, img1, img2, tamanhos = [] } = produto;
   const { adicionar } = useCarrinho();
 
-  // Tamanho que acabou de ser adicionado (mostra o "✓" por um instante).
-  const [tamanhoAdicionado, setTamanhoAdicionado] = useState(null);
+  const painelId = useId();
+  const [aberto, setAberto] = useState(false);
+  const [tamanho, setTamanho] = useState(null);
   const [favorito, setFavorito] = useState(false);
+  const podeAdicionar = tamanhos.some((opcao) =>
+    typeof opcao === "string" ? opcao === tamanho : opcao.t === tamanho && !opcao.esgotado,
+  );
+  const controlePainel = {
+    type: "button",
+    "aria-expanded": aberto,
+    "aria-controls": painelId,
+    onClick: () => setAberto((atual) => !atual),
+  };
 
-  function adicionarNaSacola(tamanho) {
+  function adicionarNaSacola() {
+    if (!podeAdicionar) return;
     adicionar(produto, tamanho);
-    setTamanhoAdicionado(tamanho);
-    setTimeout(() => setTamanhoAdicionado(null), 1200);
-
-    if (mostrarToast) mostrarToast(`${nome} · tam. ${tamanho} adicionado`);
+    mostrarToast?.(`${nome} · tam. ${rotuloTamanho(tamanho, tamanhos)} adicionado`);
   }
 
   return (
     <article className="card">
       <div className="card__media">
-        <a href="#" tabIndex={-1} aria-hidden="true">
-          <img className="card__img" src={img1} alt={nome} loading="lazy" />
-          <img className="card__img card__img--second" src={img2} alt="" loading="lazy" />
-        </a>
+        <button {...controlePainel} className="card__photo" tabIndex={-1} aria-label={nome}>
+          <img className="card__img" src={img1} alt="" loading="lazy" />
+          {img2 && <img className="card__img card__img--second" src={img2} alt="" loading="lazy" />}
+        </button>
 
         {tag && <span className={`card__tag${tag === "Novo" ? " card__tag--new" : ""}`}>{tag}</span>}
 
         <button
+          type="button"
           className="card__wish"
           aria-label={`Favoritar ${nome}`}
           aria-pressed={favorito}
@@ -50,41 +48,11 @@ export default function ProductCard({ produto, mostrarToast }) {
             <path d="M12 20s-7-4.4-9-8.6A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 9 4.9C19 15.6 12 20 12 20z" />
           </svg>
         </button>
-
-        <div className="quick-add">
-          <div className="quick-add__inner">
-            <p className="quick-add__label">Adição rápida <span>Selecione o tamanho</span></p>
-            <ul className="sizes">
-              {tamanhos.map((s) => {
-                const t = typeof s === "string" ? s : s.t;
-                const esgotado = typeof s !== "string" && s.esgotado;
-                const acabouDeAdicionar = tamanhoAdicionado === t;
-
-                let classe = "size";
-                if (esgotado) classe += " size--out";
-                if (acabouDeAdicionar) classe += " size--added";
-
-                return (
-                  <li key={t}>
-                    <button
-                      className={classe}
-                      disabled={esgotado}
-                      aria-label={esgotado ? `${t} (esgotado)` : `Adicionar tamanho ${t}`}
-                      onClick={() => adicionarNaSacola(t)}
-                    >
-                      {acabouDeAdicionar ? "✓" : t}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
       </div>
 
       <div className="card__info">
         <div className="card__top">
-          <h3 className="card__title"><a href="#">{nome}</a></h3>
+          <h3 className="card__title"><button {...controlePainel}>{nome}</button></h3>
           {nota && <span className="card__rating">★ {nota.toFixed(1)}</span>}
         </div>
         <p className="card__meta">{meta}</p>
@@ -92,6 +60,50 @@ export default function ProductCard({ produto, mostrarToast }) {
           {formatBRL(preco)}
           {de && <s>{formatBRL(de)}</s>}
         </p>
+        <button {...controlePainel} className="btn btn--ghost btn--block card__choose">
+          {aberto ? "Ocultar tamanhos" : "Escolher tamanho"}
+        </button>
+
+        <div className="card__purchase" id={painelId} hidden={!aberto}>
+          {tamanhos.length > 0 ? (
+            <fieldset className="card__sizes">
+              <legend>Tamanho</legend>
+              <div className="sizes">
+                {tamanhos.map((opcao) => {
+                  const valor = typeof opcao === "string" ? opcao : opcao.t;
+                  const esgotado = typeof opcao !== "string" && opcao.esgotado;
+                  const rotulo = rotuloTamanho(valor, tamanhos);
+
+                  return (
+                    <label className="size-option" key={valor}>
+                      <input
+                        className="sr-only"
+                        type="radio"
+                        name={painelId}
+                        value={valor}
+                        checked={tamanho === valor}
+                        disabled={esgotado}
+                        aria-label={esgotado ? `${rotulo} (esgotado)` : rotulo}
+                        onChange={() => setTamanho(valor)}
+                      />
+                      <span className="size">{rotulo}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ) : (
+            <p>Sem tamanhos disponíveis.</p>
+          )}
+          <button
+            type="button"
+            className="btn btn--dark btn--block card__add"
+            disabled={!podeAdicionar}
+            onClick={adicionarNaSacola}
+          >
+            Adicionar ao carrinho
+          </button>
+        </div>
       </div>
     </article>
   );

@@ -80,8 +80,6 @@ export default function ProductGrid({ produtos, carregando, erro, filtro, aoMuda
           <p className="grid-empty" hidden={visiveis.length > 0}>Nenhum produto encontrado.</p>
         </>
       )}
-
-      <p className="hint">Passe o mouse na foto para ver outro ângulo e escolher o tamanho.</p>
     </section>
   );
 }

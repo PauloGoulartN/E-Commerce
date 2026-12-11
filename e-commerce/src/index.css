@@ -254,11 +254,8 @@ button { font: inherit; color: inherit; }
 .tab:hover { border-color: var(--ink); }
 .tab.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
 
-.hint { margin-top: 8px; font-size: 13px; color: var(--muted); }
-@media (hover: none) { .hint { display: none; } }
-
 /* =========================================================
-   3. CARD DA VITRINE — 2ª imagem + tamanhos no hover
+   3. CARD DA VITRINE
    ========================================================= */
 .grid {
   display: grid;
@@ -276,6 +273,13 @@ button { font: inherit; color: inherit; }
   background: var(--soft);
 }
 
+.card__photo {
+  position: absolute; inset: 0;
+  width: 100%;
+  border: 0; padding: 0; background: none;
+  cursor: pointer;
+}
+
 .card__img {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
@@ -284,16 +288,20 @@ button { font: inherit; color: inherit; }
 
 /* Segunda imagem: troca instantânea, sem fade */
 .card__img--second { opacity: 0; }
-.card__media:hover .card__img--second { opacity: 1; }
 
 /* Etiqueta de desconto */
 .card__tag {
   position: absolute; left: 12px; bottom: 12px;
   background: #fff; font-size: 12px; font-weight: 500;
   padding: 4px 8px;
+  pointer-events: none;
 }
 .card__tag--new { background: var(--ink); color: #fff; }
-.card__media:hover .card__tag { display: none; }
+
+@media (hover: hover) {
+  .card__media:hover .card__img--second { opacity: 1; }
+  .card__media:hover .card__tag { display: none; }
+}
 
 /* Favoritar */
 .card__wish {
@@ -305,43 +313,19 @@ button { font: inherit; color: inherit; }
 .card__wish:hover svg { fill: var(--ink); }
 .card__wish[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); }
 
-/* Painel de tamanhos (quick add) */
-.quick-add {
-  position: absolute; left: 0; bottom: 0; z-index: 1;
-  width: 100%;
-  padding: 16px;
-  background: #fff;
-  overflow: hidden;
-  visibility: hidden;
-  opacity: 0;
-}
-.quick-add__label {
-  font-size: 12px; font-weight: 600; margin-bottom: 10px;
-  display: flex; justify-content: space-between;
-}
-.quick-add__label span { color: var(--muted); font-weight: 400; }
-.quick-add__inner {
-  margin-bottom: -14rem;
-  transition: margin 80ms ease-in-out .5s;
-}
-/* "Hover intent": só aparece depois de 0,5s com o mouse em cima */
-.card__media:hover .quick-add {
-  visibility: visible;
-  opacity: 1;
-  transition: visibility 0s .5s, opacity 0s .5s;
-}
-.card__media:hover .quick-add__inner { margin-bottom: 0; }
+.card__purchase { margin-top: 12px; }
+.card__sizes { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.card__sizes legend { padding: 0; margin-bottom: 8px; }
 
 .sizes {
-  list-style: none; margin: 0; padding: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
-.sizes li { margin: 0 -1px -1px 0; }   /* bordas encostadas, sem dobrar */
+.size-option { position: relative; margin: 0 -1px -1px 0; }
 
 .size {
   width: 100%;
-  height: 52px;
+  min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 0;
   background: #fff;
@@ -352,41 +336,38 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
   position: relative;
 }
-.size:hover {
+.size-option input:checked + .size {
   background: var(--ink);
   color: #fff;
   border-color: var(--ink);
   z-index: 1;
 }
 
+.size-option input:focus-visible + .size {
+  outline: 2px solid var(--ink); outline-offset: -3px; z-index: 1;
+}
+
 /* Esgotado */
-.size--out { color: #bec2c6; cursor: not-allowed; }
-.size--out::after {
+.size-option input:disabled + .size { color: var(--muted); cursor: not-allowed; }
+.size-option input:disabled + .size::after {
   content: "";
   position: absolute; inset: 0;
   background: linear-gradient(to top right,
     transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px));
 }
-.size--out:hover { background: #f6f6f6; color: #bec2c6; border-color: var(--line); }
-
-/* Adicionado à sacola */
-.size--added, .size--added:hover { background: var(--ink); color: #fff; border-color: var(--ink); z-index: 1; }
 
 /* Infos */
 .card__info { padding: 12px 0 24px; font-size: 14px; }
 .card__top { display: flex; justify-content: space-between; gap: 8px; }
 .card__title { font-size: 14px; font-weight: 500; line-height: 1.4; }
-.card__title a { color: inherit; text-decoration: none; }
-.card__title a:hover { text-decoration: underline; }
+.card__title button {
+  border: 0; padding: 0; background: none; text-align: left; cursor: pointer;
+}
+.card__title button:hover { text-decoration: underline; }
 .card__rating { font-size: 12px; white-space: nowrap; }
 .card__meta { color: var(--muted); margin: 4px 0 10px; }
 .card__price { font-weight: 500; }
 .card__price s { color: var(--sale); font-weight: 400; margin-left: 6px; }
-
-/* Touch: sem hover */
-@media (hover: none) {
-  .quick-add, .card__img--second { display: none; }
-}
 
 /* =========================================================
    CATEGORIAS
@@ -565,6 +546,8 @@ button { font: inherit; color: inherit; }
 .btn--ghost { background: transparent; border-color: var(--line); color: var(--ink); }
 .btn--ghost:hover { border-color: var(--ink); }
 .btn--block { width: 100%; }
+.card__choose, .card__add { margin-top: 12px; padding-inline: 8px; }
+.card__add:disabled { background: var(--soft); color: var(--muted); cursor: not-allowed; }
 
 .link-btn {
   background: none; border: 0; padding: 0; cursor: pointer;
