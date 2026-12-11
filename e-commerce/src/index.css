@@ -445,24 +445,87 @@ button { font: inherit; color: inherit; }
 .footer__about { color: rgba(255,255,255,.7); font-size: 14px; max-width: 260px; line-height: 1.5; }
 .footer__copy { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.15); font-size: 12px; color: rgba(255,255,255,.5); }
 
-.whatsapp-float {
+.help-float,
+.help-panel {
   position: fixed;
   right: calc(var(--pad-x) + env(safe-area-inset-right, 0px));
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  z-index: 210;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #25d366;
-  color: #0d2819;
   box-shadow: 0 4px 18px rgb(0 0 0 / .28);
 }
 
-.whatsapp-float:hover { background: #43e582; }
-.whatsapp-float:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
-.whatsapp-float svg { width: 30px; height: 30px; }
+.help-float {
+  z-index: 210;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid rgb(255 255 255 / .2);
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.help-float:hover { background: #2b3034; }
+.help-float:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.help-float__icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.help-panel {
+  top: auto;
+  left: auto;
+  width: min(360px, calc(100% - var(--pad-x) * 2 - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-width: none;
+  max-height: calc(100% - 40px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.help-panel::backdrop { background: rgb(0 0 0 / .3); }
+
+.help-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.help-panel__header h2 { font-size: 18px; }
+.help-panel__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.help-panel__close:hover { background: var(--line); }
+.help-panel__topic { border-top: 1px solid var(--line); font-size: 14px; }
+.help-panel__topic summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+.help-panel__topic p { padding-bottom: 13px; color: #45494d; line-height: 1.5; }
+.help-panel__contact { margin-top: 12px; border-radius: 6px; }
 
 /* Toast "adicionado à sacola" */
 .toast {
