@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import BrandLogo from "./BrandLogo";
 import { useCarrinho } from "../context/carrinhoContext";
 import { contarItens } from "../utils/carrinho";
 import { useAuth } from "../context/authContext";
@@ -68,7 +69,7 @@ export default function Header({ solid = false, solidoAoRolar = false, aoMudarFi
           ))}
         </nav>
 
-        <Link to="/" className="logo" aria-label="FORJA, página inicial">FORJA</Link>
+        <BrandLogo />
 
         <div className="icons">
           <a href="/#produtos" className="icon-btn" aria-label="Buscar">

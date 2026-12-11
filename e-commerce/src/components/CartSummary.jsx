@@ -26,7 +26,7 @@ export default function CartSummary({ subtotal = 0, frete = 0, total = 0 }) {
     }
   }
 
-  /** Confere a sacola, processa o pagamento, grava o pedido no banco e volta para a loja. */
+  /** Confere a sacola, simula o pagamento, grava o pedido no banco e volta para a loja. */
   async function finalizarCompra() {
     if (itens.length === 0) {
       setErro("Sua sacola está vazia.");
@@ -49,7 +49,7 @@ export default function CartSummary({ subtotal = 0, frete = 0, total = 0 }) {
       return;
     }
 
-    window.alert(`Pedido nº ${numeroPedido} registrado.\n${mensagem}\nObrigado por comprar na FORJA!`);
+    window.alert(`Pedido nº ${numeroPedido} registrado.\nPagamento simulado: ${mensagem}\nObrigado por comprar na FORJA!`);
     esvaziar();
     navigate("/");
   }
@@ -65,15 +65,16 @@ export default function CartSummary({ subtotal = 0, frete = 0, total = 0 }) {
       </dl>
 
       <div className="field">
-        <label htmlFor="pagamento">Forma de pagamento</label>
+        <label htmlFor="pagamento">Forma de pagamento (simulação)</label>
         <select
           id="pagamento"
           name="pagamento"
           value={formaPagamento}
           onChange={(e) => setFormaPagamento(e.target.value)}
         >
-          <option value="pix">PIX (aprovação imediata)</option>
+          <option value="pix">Pix (aprovação imediata)</option>
           <option value="cartao">Cartão de crédito (até 10x)</option>
+          <option value="debito">Cartão de débito (à vista)</option>
           <option value="boleto">Boleto bancário</option>
         </select>
       </div>

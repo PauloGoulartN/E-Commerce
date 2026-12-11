@@ -20,7 +20,7 @@ A aplicação é feita em React e roda inteira no navegador. O banco de dados é
 | RF05 | Mostrar no header quantas peças há na sacola. | `components/Header.jsx` |
 | RF06 | Na sacola, aumentar, diminuir e remover itens, e esvaziar a sacola com confirmação. | `components/CartItem.jsx`, `components/CartSummary.jsx` |
 | RF07 | Calcular subtotal, frete e total. | `utils/carrinho.js` |
-| RF08 | Finalizar a compra escolhendo PIX, cartão ou boleto e gravar o pedido no banco. | `components/CartSummary.jsx`, `utils/pagamentos.js`, `services/db.js` |
+| RF08 | Finalizar a compra simulando pagamento por Pix, cartão de crédito, cartão de débito ou boleto e gravar o pedido no banco. | `components/CartSummary.jsx`, `utils/pagamentos.js`, `services/db.js` |
 | RF09 | Fazer login; o primeiro login de um e-mail novo cria a conta de cliente. | `pages/LoginPage.jsx`, `context/AuthProvider.jsx` |
 | RF10 | Permitir o painel admin só para o perfil administrador. | `components/RotaProtegida.jsx` |
 | RF11 | Cadastrar, listar, editar e remover produtos (CRUD). | `pages/AdminPage.jsx`, `components/ProductForm.jsx`, `components/ProductTable.jsx` |
@@ -80,7 +80,7 @@ flowchart LR
 ### UC03 — Finalizar compra
 - **Ator:** cliente
 - **Pré-condição:** sacola com pelo menos um item.
-- **Fluxo principal:** 1. O cliente escolhe a forma de pagamento. 2. Clica em "Finalizar compra". 3. O sistema processa o pagamento, grava o pedido e os itens no banco e mostra o número do pedido. 4. A sacola é esvaziada e o cliente volta para a loja.
+- **Fluxo principal:** 1. O cliente escolhe a forma de pagamento. 2. Clica em "Finalizar compra". 3. O sistema simula o pagamento, grava o pedido e os itens no banco e mostra o número do pedido. 4. A sacola é esvaziada e o cliente volta para a loja.
 - **Fluxos alternativos:** sacola vazia → mensagem de erro. Falha ao gravar → mensagem de erro e a sacola é mantida.
 
 ### UC04 — Fazer login

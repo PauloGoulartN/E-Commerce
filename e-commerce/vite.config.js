@@ -15,7 +15,7 @@ export default defineConfig({
     // (guarda os arquivos do site para abrir mais rápido e funcionar offline).
     VitePWA({
       registerType: 'autoUpdate', // quando sai versão nova, atualiza sozinho
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.svg', 'brand-mark.svg', 'brand-wordmark.svg'],
       manifest: {
         name: 'FORJA — Roupas de treino',
         short_name: 'FORJA',

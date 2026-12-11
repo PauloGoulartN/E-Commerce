@@ -9,7 +9,7 @@ O cliente navega pela vitrine, filtra e busca produtos, monta a sacola e finaliz
 ## Funcionalidades
 
 - **Vitrine:** filtro por gênero (abas), busca pelo nome, adição rápida por tamanho e favoritos.
-- **Sacola:** quantidade, remover, esvaziar, frete grátis acima de R$ 299 e finalizar compra com PIX, cartão ou boleto. O pedido é gravado no banco.
+- **Sacola:** quantidade, remover, esvaziar, frete grátis acima de R$ 299 e finalizar compra com Pix, cartão de crédito, cartão de débito ou boleto. O pagamento é simulado e o pedido é gravado no banco.
 - **Login:** cliente e administrador, com a senha guardada como hash (SHA-256).
 - **Painel admin** (rota protegida): cadastrar, listar, editar, remover e buscar produtos, com validação do formulário.
 - **PWA:** dá para instalar o site como aplicativo.

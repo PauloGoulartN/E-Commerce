@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import BrandLogo from "../components/BrandLogo";
 import ProductForm from "../components/ProductForm";
 import ProductTable from "../components/ProductTable";
 import Toast from "../components/Toast";
@@ -43,7 +44,7 @@ export default function AdminPage() {
     <>
       <header className="admin-bar">
         <div className="admin-bar__brand">
-          <Link to="/" className="logo">FORJA</Link>
+          <BrandLogo />
           <span className="admin-bar__tag">Painel administrativo</span>
         </div>
         <div className="admin-bar__actions">

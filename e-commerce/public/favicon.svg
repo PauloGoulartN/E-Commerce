@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#0d1012"/><path d="M10 7h13v4h-8.5v3.5H21v4h-6.5V25H10z" fill="#c84d28"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <path id="forja-f" d="M8 55 25 12 59 12 54 23 34 23 30 32 47 32 42 43 26 43 21 55Z"/>
+    <path id="forja-strike" d="M5 37 14 14 21 14 12 37Z"/>
+    <linearGradient id="forja-metal" x1="0" y1="0" x2=".48" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffb574"/>
+      <stop offset=".25" stop-color="#f58a4d"/>
+      <stop offset=".55" stop-color="#eb6233"/>
+      <stop offset="1" stop-color="#cc4724"/>
+    </linearGradient>
+    <linearGradient id="forja-bevel" x1="0" y1="0" x2=".66" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffd09a"/>
+      <stop offset=".46" stop-color="#ff985e"/>
+      <stop offset="1" stop-color="#a43619"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#0d1012"/>
+  <g transform="translate(8.5 7) scale(.7)">
+    <g stroke-linejoin="round">
+      <g fill="#743321" stroke="#743321" stroke-width="1.1">
+        <path d="M5 37 8.3 41.3 15.3 41.3 24.3 18.3 21 14 12 37Z"/>
+        <path d="M8 55 11.3 59.3 24.3 59.3 29.3 47.3 45.3 47.3 50.3 36.3 47 32 42 43 26 43 21 55Z"/>
+        <path d="M59 12 62.3 16.3 57.3 27.3 37.3 27.3 33.3 36.3 30 32 34 23 54 23Z"/>
+      </g>
+      <g fill="url(#forja-metal)" stroke="url(#forja-bevel)" stroke-width="1.1">
+        <use href="#forja-strike"/>
+        <use href="#forja-f"/>
+      </g>
+      <path d="M25.9 13.6H55.7M14.9 15.6H18.7" fill="none" stroke="#ffe1b6" stroke-linecap="round" stroke-width=".65" opacity=".78"/>
+    </g>
+  </g>
+</svg>

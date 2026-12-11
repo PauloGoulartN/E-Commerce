@@ -26,6 +26,12 @@ export class PagamentoCartao extends Pagamento {
   }
 }
 
+export class PagamentoDebito extends Pagamento {
+  processar(total) {
+    return `Débito à vista de ${formatBRL(total)} aprovado.`;
+  }
+}
+
 export class PagamentoBoleto extends Pagamento {
   processar(total) {
     return `Boleto de ${formatBRL(total)} gerado. Vence em 3 dias úteis.`;
@@ -34,11 +40,12 @@ export class PagamentoBoleto extends Pagamento {
 
 /**
  * Escolhe a classe certa a partir do value do <select>.
- * @param {string} forma - "pix", "cartao" ou "boleto"
+ * @param {string} forma - "pix", "cartao", "debito" ou "boleto"
  * @returns {Pagamento} objeto com o método processar(total)
  */
 export function criarPagamento(forma) {
   if (forma === "cartao") return new PagamentoCartao();
+  if (forma === "debito") return new PagamentoDebito();
   if (forma === "boleto") return new PagamentoBoleto();
   return new PagamentoPix();
 }

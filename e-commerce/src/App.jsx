@@ -1,9 +1,10 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Outlet } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import CartPage from "./pages/CartPage";
 import AdminPage from "./pages/AdminPage";
 import RotaProtegida from "./components/RotaProtegida";
+import WhatsAppButton from "./components/WhatsAppButton";
 
 /**
  * Rotas da aplicação.
@@ -15,9 +16,18 @@ import RotaProtegida from "./components/RotaProtegida";
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/carrinho" element={<CartPage />} />
+      <Route
+        element={
+          <>
+            <Outlet />
+            <WhatsAppButton />
+          </>
+        }
+      >
+        <Route path="/" element={<HomePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/carrinho" element={<CartPage />} />
+      </Route>
       <Route
         path="/admin"
         element={

@@ -38,7 +38,7 @@ erDiagram
         int id PK "autoIncrement"
         int usuarioId FK "índice; null se comprou sem login"
         string data
-        string formaPagamento "pix | cartao | boleto"
+        string formaPagamento "pix | cartao | debito | boleto"
         number frete
         number total
     }
