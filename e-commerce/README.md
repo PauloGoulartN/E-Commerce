@@ -1,15 +1,20 @@
 # FORJA — E-commerce de roupas de treino
 
+<a href="https://e-commerce-vert-eight.vercel.app/loja">
+  <img src="public/forja-social-3d.jpg" width="144" height="144" alt="Abrir a loja FORJA" />
+</a>
+
 Loja virtual de roupas de treino feita em React, como Situação de Aprendizagem do curso Técnico em Desenvolvimento de Sistemas (SENAI-SC), na unidade curricular Programação de Aplicativos.
 
 O cliente navega pela vitrine, filtra e busca produtos, monta a sacola e finaliza a compra. O administrador entra com login e faz o CRUD dos produtos. Os dados ficam num banco **IndexedDB**, dentro do próprio navegador, e o site pode ser instalado como aplicativo (**PWA**).
 
-**Site publicado:** https://e-commerce-vert-eight.vercel.app/loja
+[Acessar a loja publicada](https://e-commerce-vert-eight.vercel.app/loja)
 
 ## Funcionalidades
 
 - **Vitrine:** filtro por gênero (abas), busca pelo nome, adição rápida por tamanho e favoritos.
 - **Sacola:** quantidade, remover, esvaziar, frete grátis acima de R$ 299 e finalizar compra com Pix, cartão de crédito, cartão de débito ou boleto. O pagamento é simulado e o pedido é gravado no banco.
+- **Atendimento:** botão flutuante para falar com a loja pelo WhatsApp.
 - **Login:** cliente e administrador, com a senha guardada como hash (SHA-256).
 - **Painel admin** (rota protegida): cadastrar, listar, editar, remover e buscar produtos, com validação do formulário.
 - **PWA:** dá para instalar o site como aplicativo.
@@ -19,7 +24,7 @@ O cliente navega pela vitrine, filtra e busca produtos, monta a sacola e finaliz
 | Tecnologia | Para quê |
 |---|---|
 | React 19 + Vite | Interface e servidor de desenvolvimento |
-| React Router | Páginas (`/`, `/login`, `/carrinho`, `/admin`) |
+| React Router | Vitrine (`/` e `/loja`), login (`/login`), sacola (`/carrinho`) e painel (`/admin`) |
 | Context API + hooks | Estado global da sacola e do login |
 | IndexedDB | Banco de dados (produtos, usuários e pedidos) |
 | localStorage | Guarda a sacola e quem está logado entre recarregamentos |
