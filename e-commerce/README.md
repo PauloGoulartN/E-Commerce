@@ -4,7 +4,7 @@ Loja virtual de roupas de treino feita em React, como Situação de Aprendizagem
 
 O cliente navega pela vitrine, filtra e busca produtos, monta a sacola e finaliza a compra. O administrador entra com login e faz o CRUD dos produtos. Os dados ficam num banco **IndexedDB**, dentro do próprio navegador, e o site pode ser instalado como aplicativo (**PWA**).
 
-**Site publicado:** https://e-commerce-vert-eight.vercel.app/
+**Site publicado:** https://e-commerce-vert-eight.vercel.app/loja
 
 ## Funcionalidades
 

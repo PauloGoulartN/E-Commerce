@@ -8,7 +8,7 @@ import WhatsAppButton from "./components/WhatsAppButton";
 
 /**
  * Rotas da aplicação.
- *  /          → loja (landing + vitrine)
+ *  / e /loja  → loja (landing + vitrine)
  *  /login     → login do cliente / acesso do admin
  *  /carrinho  → sacola de compras
  *  /admin     → painel administrativo (cadastro de produtos), só para o admin
@@ -25,6 +25,7 @@ export default function App() {
         }
       >
         <Route path="/" element={<HomePage />} />
+        <Route path="/loja" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/carrinho" element={<CartPage />} />
       </Route>
